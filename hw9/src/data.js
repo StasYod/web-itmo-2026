@@ -37,5 +37,14 @@ export const data = {
             login: 'ghstfc',
             name: 'Max Merkulov'
         },
-    ]
+    ],
+    commentsByPost: {
+        4: [
+            {
+                id: 1,
+                text: "comment",
+                userId: 1
+            }
+            ]
+    }
 }
