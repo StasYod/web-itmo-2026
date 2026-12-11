@@ -1,16 +1,15 @@
-import React, {useRef, useState} from "react";
+import React, {useState} from "react";
 import Post from "../Post/Post";
 import Comment from "../Comment/Comment";
 
 const PostPage = ({post, user, users, commentsByPost, createComment, setPage, setPostId}) => {
-    const textInputRef = useRef(null)
+    const [text, setText] = useState('')
     const [error, setError] = useState('')
 
     const postComments = commentsByPost[post.id] || []
 
     const handleSubmit = (event) => {
         event.preventDefault()
-        const text = textInputRef.current.value
 
         if (text.trim().length < 1 || text.trim().length > 1000) {
             setError('Comment must contain 1-1000 letters')
@@ -23,7 +22,8 @@ const PostPage = ({post, user, users, commentsByPost, createComment, setPage, se
         }
 
         createComment({text: text, userId: user.id}, post.id)
-        textInputRef.current.value = ''
+        setText('')
+        setError('')
     }
     return (
         <div className="post-page">
@@ -40,8 +40,11 @@ const PostPage = ({post, user, users, commentsByPost, createComment, setPage, se
                             <textarea
                                 id="text"
                                 name="text"
-                                ref={textInputRef}
-                                onChange={() => setError(null)}
+                                value={text}
+                                onChange={(event) => {
+                                    setText(event.target.value)
+                                    setError('')
+                                }}
                             />
                         </div>
                     </div>

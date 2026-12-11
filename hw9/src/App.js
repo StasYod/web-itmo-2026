@@ -73,7 +73,7 @@ function App({usersData, postsData, commentsData}) {
                     return (<Index posts={posts} comments={comments} setPage={setPage} setPostId={setPostId}/>)
                 }
 
-                return (<PostPage post={post} user={user} users={users}
+                return (<PostPage key={post.id} post={post} user={user} users={users}
                                   commentsByPost={comments} createComment={createComment}
                                   setPage={setPage} setPostId={setPostId}/>)
             }
