@@ -22,7 +22,7 @@ const Users = ({users}) => {
                         </tr>
                         :
                         users.map((user) =>
-                            <tr>
+                            <tr key={user.id}>
                                 <td className="id">{user.id}</td>
                                 <td className="login">{user.login}</td>
                                 <td className="name">{user.name}</td>

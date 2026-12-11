@@ -1,5 +1,6 @@
 import React, {useRef, useState} from "react";
 import Post from "../Post/Post";
+import Comment from "../Comment/Comment";
 
 const PostPage = ({post, user, users, commentsByPost, createComment, setPage, setPostId}) => {
     const textInputRef = useRef(null)
@@ -55,16 +56,15 @@ const PostPage = ({post, user, users, commentsByPost, createComment, setPage, se
                 : null
             }
             <div className="comments">
-                {postComments.map((comment) =>{
-                    const author = users.find(
-                        (user) => user.id === comment.userId
-                    )
+                {postComments.map((comment) => {
+                    const author = users.find((user) => user.id === comment.userId)
 
                     return (
-                        <div key={comment.id}>
-                            <div className="title">{author.name}</div>
-                            <div className="text">{comment.text}</div>
-                        </div>
+                        <Comment
+                            key={comment.id}
+                            comment={comment}
+                            author={author}
+                        />
                     )
                 })}
             </div>

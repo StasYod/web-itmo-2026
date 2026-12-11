@@ -21,14 +21,14 @@ function App({usersData, postsData, commentsData}) {
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
-            const maxId = Math.max(...posts.map((post) => post.id)) + 1
+            const maxId = Math.max(0, ...posts.map((post) => post.id)) + 1
             return [...posts, {...post, id: maxId}]
         })
     }, [])
 
     const createUser = useCallback((newUser) => {
         setUsers((users) => {
-            const maxId = Math.max(...users.map((user) => user.id)) + 1
+            const maxId = Math.max(0, ...users.map((user) => user.id)) + 1
             return [...users, {...newUser, id: maxId}]
         })
     }, [])
@@ -41,7 +41,7 @@ function App({usersData, postsData, commentsData}) {
                 0,
                 ...Object.values(comments)
                     .flat()
-                    .map((comment) => comment.id)
+                    .map((comment) => comment.id) + 1
             )
 
             return {

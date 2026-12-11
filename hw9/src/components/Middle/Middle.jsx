@@ -5,7 +5,7 @@ const Middle = ({posts, page, setPage, setPostId}) => {
 
     const aside = useMemo(() => {
         return (<Aside posts={posts} setPage={setPage} setPostId={setPostId}/>)
-    }, [posts])
+    }, [posts, setPage, setPostId])
 
     return (
         <div className="middle">

@@ -8,7 +8,7 @@ const Register = ({users, setPage, createUser}) => {
     const handleSubmit = (event) => {
         event.preventDefault()
         const login = loginInputRef.current.value
-        const name = nameInputRef.current.value
+        const name = nameInputRef.current.value.trim()
 
         if (!/^[a-z]{3,16}$/.test(login)) {
             setError('Login must contain 3-16 lowercase Latin letters')
@@ -20,7 +20,7 @@ const Register = ({users, setPage, createUser}) => {
             return
         }
 
-        if (name.trim().length < 1 || name.trim().length > 32) {
+        if (name.length < 1 || name.length > 32) {
             setError('Name must contain 1-32 letters')
             return
         }

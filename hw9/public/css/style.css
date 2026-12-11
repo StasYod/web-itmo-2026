@@ -147,6 +147,8 @@ aside section .header:before {
 
 aside section .body {
     padding: 1rem;
+    overflow-wrap: break-word;
+    white-space: pre-line;
 }
 
 aside section .footer {
